@@ -1,0 +1,525 @@
+
+<!-- TOP ANNOUNCEMENT BAR -->
+<div class="top-bar">
+  <div class="container-fluid">
+    <div class="top-bar-content">
+      <span><i class="bi bi-truck"></i> Free Shipping on Orders $50+</span>
+      <span><i class="bi bi-arrow-repeat"></i> 30-Day Easy Returns</span>
+      <span><i class="bi bi-shield-check"></i> Secure Checkout</span>
+      <span><i class="bi bi-headset"></i> 24/7 Customer Support</span>
+    </div>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header class="main-header">
+  <div class="container-fluid px-lg-4">
+    <div class="header-content">
+
+      <a routerLink="/" class="brand-logo">
+        <span class="brand-icon">
+          <i class="bi bi-bag-heart-fill"></i>
+        </span>
+        <span>
+          <strong>ShopifyRetail</strong>
+          <small>Shop Smart. Live Better.</small>
+        </span>
+      </a>
+
+      <button class="mobile-toggle"
+              (click)="toggleMobileMenu()">
+        <i class="bi bi-list"></i>
+      </button>
+
+      <nav class="main-navigation"
+           [class.open]="mobileMenuOpen">
+
+        <a href="#home" (click)="mobileMenuOpen = false">Home</a>
+        <a href="#products" (click)="mobileMenuOpen = false">Shop</a>
+        <a href="#categories" (click)="mobileMenuOpen = false">Collections</a>
+        <a href="#products" (click)="mobileMenuOpen = false">New Arrivals</a>
+        <a href="#products" (click)="mobileMenuOpen = false">Best Sellers</a>
+        <a href="#products" (click)="mobileMenuOpen = false">Deals</a>
+        <a href="#footer" (click)="mobileMenuOpen = false">About Us</a>
+
+      </nav>
+
+      <div class="header-actions">
+
+        <button title="Search"
+                (click)="selectCategory('All')">
+          <i class="bi bi-search"></i>
+        </button>
+
+        <a routerLink="/account" title="Account">
+          <i class="bi bi-person"></i>
+        </a>
+
+        <a routerLink="/wishlist" title="Wishlist"
+           class="action-with-count">
+          <i class="bi bi-heart"></i>
+          <span class="action-count">{{ wishlistCount }}</span>
+        </a>
+
+        <a routerLink="/cart" title="Cart"
+           class="action-with-count">
+          <i class="bi bi-bag"></i>
+          <span class="action-count">{{ cartCount }}</span>
+        </a>
+
+      </div>
+
+    </div>
+
+    <!-- SEARCH -->
+    <div class="search-mobile">
+      <div class="input-group">
+        <span class="input-group-text">
+          <i class="bi bi-search"></i>
+        </span>
+        <input type="text"
+               class="form-control"
+               [(ngModel)]="searchTerm"
+               placeholder="Search products...">
+      </div>
+    </div>
+
+  </div>
+</header>
+
+<!-- MAIN CONTENT -->
+<main>
+
+  <!-- HERO BANNER -->
+  <section class="container-fluid hero-container"
+           id="home">
+
+    <div class="hero-banner">
+
+      <div class="hero-text">
+
+        <span class="hero-label">
+          NEW COLLECTION 2026
+        </span>
+
+        <h1>
+          Better Products.
+          <span>Better Living.</span>
+        </h1>
+
+        <p>
+          Handpicked quality. Modern style.
+          <br>
+          Prices you'll love.
+        </p>
+
+        <div class="hero-buttons">
+
+          <button class="shop-button"
+                  (click)="selectCategory('All')">
+            Shop Now <i class="bi bi-arrow-right"></i>
+          </button>
+
+          <button class="explore-button"
+                  (click)="selectCategory('All')">
+            Explore Collections
+          </button>
+
+        </div>
+
+        <div class="hero-features">
+
+          <div>
+            <i class="bi bi-truck"></i>
+            <span>
+              <strong>Free Shipping</strong>
+              <small>On Orders $50+</small>
+            </span>
+          </div>
+
+          <div>
+            <i class="bi bi-shield-check"></i>
+            <span>
+              <strong>Secure Payment</strong>
+              <small>100% Protected</small>
+            </span>
+          </div>
+
+          <div>
+            <i class="bi bi-arrow-repeat"></i>
+            <span>
+              <strong>Easy Returns</strong>
+              <small>30-Day Returns</small>
+            </span>
+          </div>
+
+        </div>
+
+      </div>
+
+      <div class="hero-image">
+
+        <img
+           src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=1000"
+          alt="Featured shopping collection">
+
+        <div class="customer-trust">
+          <div class="trust-icon">
+            <i class="bi bi-people-fill"></i>
+          </div>
+
+          <div>
+            <strong>Trusted by</strong>
+            <p>25,000+ Happy Customers</p>
+            <span>★★★★★</span>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- CATEGORY SECTION -->
+  <section class="container-fluid category-section"
+           id="categories">
+
+    <div class="section-heading">
+      <span></span>
+      <h2>Shop by Category <i class="bi bi-leaf"></i></h2>
+      <span></span>
+    </div>
+
+    <div class="category-grid">
+
+      <div class="category-item"
+           *ngFor="let category of categories"
+           (click)="selectCategory(category.filter)">
+
+        <img [src]="category.image"
+             [alt]="category.name"
+             loading="lazy">
+
+        <h6>{{ category.name }}</h6>
+
+        <small>
+          Shop now <i class="bi bi-arrow-right"></i>
+        </small>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- FEATURED PRODUCTS -->
+  <section class="container-fluid products-section"
+           id="products">
+
+    <div class="products-heading">
+
+      <div>
+        <h2>Featured Products</h2>
+        <p>Discover our handpicked collection</p>
+      </div>
+
+      <button class="view-all"
+              (click)="resetFilters()">
+        View all products
+        <i class="bi bi-arrow-right"></i>
+      </button>
+
+    </div>
+
+    <!-- FILTER -->
+    <div class="product-filters">
+
+      <button
+        [class.selected]="selectedCategory === 'All'"
+        (click)="selectedCategory = 'All'">
+        All
+      </button>
+
+      <button
+        [class.selected]="selectedCategory === 'Fashion'"
+        (click)="selectedCategory = 'Fashion'">
+        Fashion
+      </button>
+
+      <button
+        [class.selected]="selectedCategory === 'Footwear'"
+        (click)="selectedCategory = 'Footwear'">
+        Footwear
+      </button>
+
+      <button
+        [class.selected]="selectedCategory === 'Accessories'"
+        (click)="selectedCategory = 'Accessories'">
+        Accessories
+      </button>
+
+      <button
+        [class.selected]="selectedCategory === 'Home & Living'"
+        (click)="selectedCategory = 'Home & Living'">
+        Home & Living
+      </button>
+
+      <button
+        [class.selected]="selectedCategory === 'Bags & Luggage'"
+        (click)="selectedCategory = 'Bags & Luggage'">
+        Bags
+      </button>
+
+    </div>
+
+    <div class="row g-3">
+
+      <div class="col-6 col-sm-6 col-md-4 col-lg-3 col-xl-2"
+           *ngFor="let product of filteredProducts">
+
+        <div class="product-card">
+
+          <div class="product-image">
+
+            <img [src]="product.image"
+                 [alt]="product.name"
+                 loading="lazy">
+
+            <span class="product-badge"
+                  *ngIf="product.badge">
+              {{ product.badge }}
+            </span>
+
+            <button class="wishlist-button"
+                    (click)="toggleWishlist(product)"
+                    [class.liked]="isWishlisted(product.id)"
+                    [attr.aria-label]="'Toggle wishlist for ' + product.name">
+              <i class="bi"
+                 [ngClass]="isWishlisted(product.id)
+                 ? 'bi-heart-fill' : 'bi-heart'">
+              </i>
+            </button>
+
+          </div>
+
+          <div class="product-details">
+
+            <h6>{{ product.name }}</h6>
+
+            <div class="product-price">
+              ${{ product.price.toFixed(2) }}
+              <del>${{ product.oldPrice.toFixed(2) }}</del>
+            </div>
+
+            <div class="product-rating">
+              <span>★★★★★</span>
+              <small>({{ product.reviews }})</small>
+            </div>
+
+            <button class="add-cart-button"
+                    (click)="addToCart(product)"
+                    [disabled]="product.stock === 0">
+
+              <i class="bi bi-cart-plus"></i>
+              {{ product.stock > 0 ? 'Add to Cart' : 'Out of Stock' }}
+
+            </button>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <div class="empty-products"
+         *ngIf="filteredProducts.length === 0">
+
+      <i class="bi bi-search"></i>
+      <h5>No products found</h5>
+      <button class="shop-button"
+              (click)="resetFilters()">
+        View All Products
+      </button>
+
+    </div>
+
+  </section>
+
+  <!-- BENEFITS -->
+  <section class="container-fluid benefits-section">
+
+    <div class="benefit-item">
+      <i class="bi bi-gem"></i>
+      <div>
+        <strong>Premium Quality</strong>
+        <small>Carefully selected products</small>
+      </div>
+    </div>
+
+    <div class="benefit-item">
+      <i class="bi bi-lock"></i>
+      <div>
+        <strong>Secure Checkout</strong>
+        <small>Protected payments</small>
+      </div>
+    </div>
+
+    <div class="benefit-item">
+      <i class="bi bi-box-seam"></i>
+      <div>
+        <strong>Hassle Free Returns</strong>
+        <small>30 days easy returns</small>
+      </div>
+    </div>
+
+    <div class="benefit-item">
+      <i class="bi bi-truck"></i>
+      <div>
+        <strong>Fast Shipping</strong>
+        <small>On-time delivery</small>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- NEWSLETTER -->
+  <section class="container-fluid newsletter-section">
+
+    <div class="newsletter-content">
+
+      <div class="newsletter-icon">
+        <i class="bi bi-envelope"></i>
+      </div>
+
+      <div class="newsletter-text">
+        <h3>Join Our Newsletter</h3>
+        <p>Get 10% off on your first order!</p>
+      </div>
+
+      <form class="newsletter-form"
+            (ngSubmit)="subscribeNewsletter()">
+
+        <input
+          type="email"
+          name="newsletterEmail"
+          [(ngModel)]="newsletterEmail"
+          placeholder="Enter your email address"
+          required>
+
+        <button type="submit">Subscribe</button>
+
+      </form>
+
+    </div>
+
+    <p class="newsletter-message"
+       *ngIf="newsletterMessage">
+      {{ newsletterMessage }}
+    </p>
+
+  </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="main-footer" id="footer">
+
+  <div class="container-fluid">
+
+    <div class="row g-4">
+
+      <div class="col-12 col-md-4 col-lg-3">
+
+        <a routerLink="/" class="footer-logo">
+          <i class="bi bi-bag-heart-fill"></i>
+          ShopifyRetail
+        </a>
+
+        <p>
+          Your one-stop shop for quality products
+          at the best prices. Style, comfort, and
+          convenience delivered to you.
+        </p>
+
+        <div class="social-links">
+          <a href="https://facebook.com"
+             aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+          <a href="https://instagram.com"
+             aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+          <a href="https://twitter.com"
+             aria-label="Twitter"><i class="bi bi-twitter-x"></i></a>
+          <a href="https://youtube.com"
+             aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+        </div>
+
+      </div>
+
+      <div class="col-6 col-md-4 col-lg-2">
+        <h6>Shop</h6>
+        <a href="#products">All Products</a>
+        <a href="#products">New Arrivals</a>
+        <a href="#products">Best Sellers</a>
+        <a href="#products">Sale Items</a>
+        <a href="#categories">Collections</a>
+        <a href="#products">Gift Cards</a>
+      </div>
+
+      <div class="col-6 col-md-4 col-lg-2">
+        <h6>Customer Care</h6>
+        <a href="#footer">Shipping Policy</a>
+        <a href="#footer">Returns & Exchanges</a>
+        <a href="#footer">FAQs</a>
+        <a href="#footer">Track Order</a>
+        <a href="#footer">Contact Us</a>
+      </div>
+
+      <div class="col-6 col-md-4 col-lg-2">
+        <h6>Company</h6>
+        <a href="#footer">About Us</a>
+        <a href="#footer">Our Story</a>
+        <a href="#footer">Sustainability</a>
+        <a href="#footer">Careers</a>
+        <a href="#footer">Blog</a>
+      </div>
+
+      <div class="col-12 col-md-8 col-lg-3">
+        <h6>Stay in the loop</h6>
+        <p>Get updates on new arrivals, exclusive offers and more.</p>
+
+        <div class="footer-shipping">
+          <i class="bi bi-truck"></i>
+          <span>
+            <strong>Free Shipping</strong>
+            <small>On Orders $50+</small>
+          </span>
+        </div>
+
+        <div class="footer-shipping">
+          <i class="bi bi-arrow-repeat"></i>
+          <span>
+            <strong>30-Day Returns</strong>
+            <small>Easy Returns</small>
+          </span>
+        </div>
+
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 ShopifyRetail. All rights reserved.</span>
+
+      <div class="payment-icons">
+        <span>VISA</span>
+        <span>MASTER</span>
+        <span>PayPal</span>
+        <span>G Pay</span>
+      </div>
+    </div>
+
+  </div>
+
+</footer>
