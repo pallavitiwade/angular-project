@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { Product } from '../Model/product';
 import { WishlistServiceService } from '../wishlist-service.service';
 import { CartServiceService } from '../cart-service.service';
@@ -9,7 +9,7 @@ import { ProductServiceService } from '../product-service.service';
   templateUrl: './home.component.html',
   styleUrls: ['./home.component.scss']
 })
-export class HomeComponent implements OnInit {
+export class HomeComponent implements OnInit,OnDestroy  {
 products: Product[] = [];
   categories: any[] = [];
 
@@ -30,6 +30,7 @@ products: Product[] = [];
   ) {}
 
   ngOnInit(): void {
+    this.startSlider();
 
     this.products = this.productService.getProducts();
 
@@ -153,8 +154,81 @@ products: Product[] = [];
   }
 
 
+  currentSlide = 0;
+  slideInterval: any;
+
+  categoriess = [
+    { name: 'For You', icon: 'bi-stars' },
+    { name: 'Fashion', icon: 'bi-handbag' },
+    { name: 'Mobiles', icon: 'bi-phone' },
+    { name: 'Electronics', icon: 'bi-laptop' },
+    { name: 'Beauty', icon: 'bi-magic' },
+    { name: 'Home', icon: 'bi-house-door' },
+    { name: 'Appliances', icon: 'bi-tv' },
+    { name: 'Toys', icon: 'bi-controller' },
+    { name: 'Food', icon: 'bi-cup-hot' },
+    { name: 'Automotive', icon: 'bi-car-front' },
+    { name: 'Sports', icon: 'bi-dribbble' },
+    { name: 'Furniture', icon: 'bi-lamp' },
+    { name: 'Books', icon: 'bi-book' },
+    { name: 'Grocery', icon: 'bi-basket' }
+  ];
+
+  banners = [
+    'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=1400',
+    'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=1400',
+    'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=1400',
+    'https://images.unsplash.com/photo-1512496015851-a90fb38ba796?w=1400'
+  ];
+
+  offers = [
+    {
+      name: 'Beauty Products',
+      discount: 'Up to 40% Off',
+      image: 'https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=500'
+    },
+    {
+      name: 'Makeup Collection',
+      discount: 'Up to 35% Off',
+      image: 'https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?w=500'
+    },
+    {
+      name: 'Skincare',
+      discount: 'Up to 30% Off',
+      image: 'https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=500'
+    }
+  ];
+
+  // ngOnInit(): void {
+  //   this.startSlider();
+  // }
+
+  startSlider(): void {
+    this.slideInterval = setInterval(() => {
+      this.nextSlide();
+    }, 3000);
+  }
+
+  nextSlide(): void {
+    this.currentSlide =
+      (this.currentSlide + 1) % this.banners.length;
+  }
+
+  previousSlide(): void {
+    this.currentSlide =
+      (this.currentSlide - 1 + this.banners.length)
+      % this.banners.length;
+  }
+
+  ngOnDestroy(): void {
+    clearInterval(this.slideInterval);
+  }
 
 }
+
+
+
+
 
 
 
