@@ -178,7 +178,11 @@ products: Product[] = [];
     'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=1400',
     'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=1400',
     'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=1400',
-    'https://images.unsplash.com/photo-1512496015851-a90fb38ba796?w=1400'
+    'https://images.unsplash.com/photo-1512496015851-a90fb38ba796?w=1400',
+    'https://plus.unsplash.com/premium_photo-1674255466849-b23fc5f5d3eb?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D',
+    'https://plus.unsplash.com/premium_photo-1740020241546-1fedd053207b?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D',
+    'https://plus.unsplash.com/premium_photo-1740020266751-138ca2429cca?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D',
+    'https://plus.unsplash.com/premium_photo-1740020266177-d4cae0fd36b0?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D'
   ];
 
   offers = [
